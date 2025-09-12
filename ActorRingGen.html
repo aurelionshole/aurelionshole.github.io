@@ -2,9 +2,33 @@
 <html>
     <title>Actor Ring Generator</title>
     <script src="ActorRingGen.js" defer></script>
+    <link rel="stylesheet" href="ActorRingGen.css" defer>
 
     <body>
+        <div class="display" id="actorRingGen">
+            <h3 id="title">Wonder Actor Ring Generator</h3>
+            <p>Use this tool to generate a list of coordinates and angles for all actors in a circle, such as a coin ring. The list displays the coordinates in order going counter-clockwise around the circle.</p>
 
+            <label for="numPoints">Number of points in the circle (1-9999)</label><br>
+            <input type="number" id="numPoints" placeholder="8" min="1" max="9999" class="justInput"><br><br>
+
+            <label for="startAngle">Offset angle in degrees (from the top point, going counter-clockwise)</label><br>
+            <input type="number" id="startAngle" placeholder="0" class="justInput"><br><br>
+
+            <label for="originX">Center point of rotation (to the third decimal, X and Y values)</label><br>
+            <input type="text" id="originX" placeholder="0.000" class="justInput"><br>
+            <input type="text" id="originY" placeholder="0.000" class="justInput"><br><br>
+
+            <label for="radius">Radius of the circle (to the third decimal)</label><br>
+            <input type="text" id="radius" placeholder="0.000" class="justInput"><br><br>
+
+            <button type="button" onclick="actorRingGen_calculate()">Calculate!</button><br>
+            
+            <p id="error"></p>
+
+            <table id="output"></table>
+
+        </div>
         <div id="actorRingGen"></div>
 
     </body>    
